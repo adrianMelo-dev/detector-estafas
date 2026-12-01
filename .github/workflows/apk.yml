@@ -1,5 +1,6 @@
 # Compila la app de Android en los servidores de GitHub y deja el APK para descargar.
 # Se corre sola en cada push, o a mano desde la pestaña Actions > "Compilar APK" > Run workflow.
+# El APK queda en Releases > "apk", listo para bajarlo desde el celular.
 name: Compilar APK
 
 on:
@@ -9,6 +10,8 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: android
@@ -29,3 +32,13 @@ jobs:
         with:
           name: detector-estafas-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publicar el APK en Releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk detector-estafas.apk
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk detector-estafas.apk --title "APK del detector de estafas" \
+            --notes "Compilado automáticamente desde el commit ${GITHUB_SHA::7}. Descarga detector-estafas.apk en tu celular e instálalo."
