@@ -113,6 +113,15 @@ final class Haskell {
         }
     }
 
+    /** GET /estado tal como lo responde Servidor.hs, o null si el servidor no contesta. */
+    static JSONObject estado() {
+        try {
+            return new JSONObject(pedir("GET", "/estado", null));
+        } catch (IOException | JSONException e) {
+            return null;
+        }
+    }
+
     /** ¿Está prendido el servidor en Termux? */
     static boolean vivo() {
         try {

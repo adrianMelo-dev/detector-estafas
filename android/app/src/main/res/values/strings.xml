@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Detector de estafas</string>
+    <string name="revisar_texto">Revisar estafa</string>
+    <string name="lector_descripcion">Lee los mensajes del chat que tienes abierto en WhatsApp o en tus SMS y se los pasa a tu programa en Haskell (detector-api, en este teléfono o en la laptop por adb). Toca el botón de accesibilidad para revisar el chat, o deja que revise solo cada mensaje nuevo. El texto no sale a internet.</string>
 </resources>

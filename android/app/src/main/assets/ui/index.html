@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detector de estafas</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-engrane" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-contactos" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></symbol>
+    <symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+    <symbol id="i-bateria" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M6.5 10v4M10 10v4"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+    <symbol id="i-pegar" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5M9.5 10h5M9.5 13.5h5"/></symbol>
+    <symbol id="i-lambda" viewBox="0 0 24 24"><path d="M6 4h3.5l8.5 16M12.2 10.5 6.5 20"/></symbol>
+    <g id="lambi">
+      <path d="M60 10v14" stroke="#17122B" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="60" cy="10" r="7" fill="#FFD23F" stroke="#17122B" stroke-width="3.5"/>
+      <rect x="12" y="44" width="12" height="24" rx="6" fill="#8F7FD1" stroke="#17122B" stroke-width="3.5"/>
+      <rect x="96" y="44" width="12" height="24" rx="6" fill="#8F7FD1" stroke="#17122B" stroke-width="3.5"/>
+      <rect x="20" y="24" width="80" height="66" rx="20" fill="#8F7FD1" stroke="#17122B" stroke-width="4"/>
+      <rect x="30" y="34" width="60" height="44" rx="13" fill="#FFFFFF" stroke="#17122B" stroke-width="3.5"/>
+      <ellipse cx="48" cy="54" rx="5" ry="7" fill="#17122B"/><ellipse cx="72" cy="54" rx="5" ry="7" fill="#17122B"/>
+      <circle cx="50" cy="51" r="1.8" fill="#FFFFFF"/><circle cx="74" cy="51" r="1.8" fill="#FFFFFF"/>
+      <ellipse cx="39" cy="65" rx="5" ry="3" fill="#FF9AB0"/><ellipse cx="81" cy="65" rx="5" ry="3" fill="#FF9AB0"/>
+      <path d="M53 66q7 6 14 0" fill="none" stroke="#17122B" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="36" y="92" width="48" height="40" rx="18" fill="#8F7FD1" stroke="#17122B" stroke-width="4"/>
+      <path d="M52 101h6l11 22M61 112l-8 11" fill="none" stroke="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M50 132l10 16 10-16z" fill="#FFD23F" stroke="#17122B" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
+
+<main id="app">
+  <!-- ============ INICIO ============ -->
+  <section class="pantalla" id="p-inicio" data-barra="#6A4CFF">
+    <header class="hero">
+      <div class="hero-txt">
+        <button class="sticker" id="motor-pill" type="button"><i class="punto"></i><b>λ Haskell</b><span id="motor-txt">revisando…</span></button>
+        <h1>Detector de estafas</h1>
+        <p>Llamadas, WhatsApp y SMS revisados por tu programa en Haskell.</p>
+      </div>
+      <svg class="lambi-hero" viewBox="0 0 120 150" aria-hidden="true"><use href="#lambi"/></svg>
+    </header>
+    <div class="cuerpo">
+      <article class="tarjeta proteccion">
+        <div class="prot-top">
+          <h2>Tu protección</h2>
+          <span class="cuenta" id="prot-cuenta">0/5</span>
+        </div>
+        <div class="segmentos" id="prot-seg"></div>
+        <p class="prot-msg" id="prot-msg"></p>
+        <div class="tiles" id="prot-tiles"></div>
+      </article>
+
+      <h2 class="sec">¿Qué quieres revisar?</h2>
+      <div class="acciones">
+        <button class="accion principal" type="button" data-ir="revisar"><svg><use href="#i-lupa"/></svg><span><b>Revisar un mensaje</b><small>Pega el texto y Haskell lo analiza</small></span></button>
+        <button class="accion" type="button" id="a-dictar"><svg><use href="#i-mic"/></svg><span><b>Contar una llamada</b><small>Dicta lo que te dijeron</small></span></button>
+        <button class="accion" type="button" id="a-pantalla"><svg><use href="#i-ojo"/></svg><span><b>Revisar la pantalla</b><small>El chat abierto de WhatsApp</small></span></button>
+        <button class="accion" type="button" id="a-probar"><svg><use href="#i-rayo"/></svg><span><b>Probar un aviso</b><small>Simula al falso sobrino</small></span></button>
+      </div>
+
+      <div class="sec-fila"><h2 class="sec">Últimos avisos</h2><button class="texto-btn" type="button" data-ir="avisos">Ver todos</button></div>
+      <div id="ultimos"></div>
+    </div>
+  </section>
+
+  <!-- ============ REVISAR ============ -->
+  <section class="pantalla" id="p-revisar" hidden data-barra="#FFD23F">
+    <header class="barra amarilla">
+      <h1>Revisar</h1>
+      <p>Pega un mensaje o cuenta lo que te dijeron en una llamada.</p>
+    </header>
+    <div class="cuerpo">
+      <div class="tarjeta entrada">
+        <textarea id="txt" rows="7" placeholder="Pega aquí el mensaje que te llegó…"></textarea>
+        <div class="fila-chips">
+          <button class="chip" type="button" id="b-pegar"><svg><use href="#i-pegar"/></svg>Pegar</button>
+          <button class="chip" type="button" id="b-dictar"><svg><use href="#i-mic"/></svg>Dictar</button>
+          <button class="chip" type="button" id="b-ejemplo"><svg><use href="#i-rayo"/></svg>Ejemplo</button>
+          <button class="chip suave" type="button" id="b-limpiar">Borrar</button>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <label class="sw-fila" for="chk-desc"><span><b>No tengo guardado el número</b><small>Suma la señal NumeroDesconocido</small></span><input type="checkbox" id="chk-desc"><i class="sw"></i></label>
+        <label class="sw-fila" for="chk-for"><span><b>La lada es de otra ciudad o país</b><small>Suma la señal LadaForanea</small></span><input type="checkbox" id="chk-for"><i class="sw"></i></label>
+      </div>
+      <button class="cta" type="button" id="b-revisar"><svg><use href="#i-lambda"/></svg>Revisar con Haskell</button>
+      <p class="nota">El análisis lo hace <b>detector-api</b>, tu programa en Haskell. Esta app solo le pasa el texto y muestra lo que responde.</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULTADO ============ -->
+  <section class="pantalla" id="p-resultado" hidden>
+    <header class="hero-res" id="res-hero">
+      <button class="volver" type="button" data-ir="revisar"><svg><use href="#i-flecha"/></svg>Revisar otro</button>
+      <div class="gauge-card">
+        <svg id="gauge" viewBox="-44 4 408 186" role="img" aria-label="Medidor de riesgo">
+          <path d="M40 160 A120 120 0 0 1 77.2 73.1" class="z z0"/>
+          <path d="M80.4 70.1 A120 120 0 0 1 143.9 41.1" class="z z1"/>
+          <path d="M148.4 40.6 A120 120 0 0 1 236.6 67.5" class="z z2"/>
+          <path d="M240.1 70.4 A120 120 0 0 1 280 160" class="z z3"/>
+          <text x="42" y="184" text-anchor="middle">0</text><text x="278" y="184" text-anchor="middle">16</text>
+          <g id="aguja" class="aguja"><path d="M160 154 L62 160 L160 166 Z"/></g>
+          <circle cx="160" cy="160" r="13" class="eje"/><circle cx="160" cy="160" r="5" class="eje2"/>
+        </svg>
+        <div class="gauge-num"><b id="res-num">0</b><small>de 16 puntos</small></div>
+      </div>
+      <div class="nivel" id="res-nivel">—</div>
+      <p class="res-mod" id="res-mod"></p>
+    </header>
+    <div class="cuerpo" id="res-cuerpo"></div>
+  </section>
+
+  <!-- ============ AVISOS ============ -->
+  <section class="pantalla" id="p-avisos" hidden data-barra="#17122B">
+    <header class="barra oscura">
+      <h1>Avisos</h1>
+      <p>Lo que Haskell marcó como sospechoso en tu teléfono.</p>
+    </header>
+    <div class="cuerpo">
+      <div class="filtros" id="filtros">
+        <button class="chip activo" type="button" data-f="todos">Todos</button>
+        <button class="chip" type="button" data-f="mensajes">Mensajes</button>
+        <button class="chip" type="button" data-f="llamadas">Llamadas</button>
+      </div>
+      <div id="lista"></div>
+      <button class="texto-btn peligro" type="button" id="b-borrar-hist">Borrar historial</button>
+    </div>
+  </section>
+
+  <!-- ============ AJUSTES ============ -->
+  <section class="pantalla" id="p-ajustes" hidden data-barra="#19C2A0">
+    <header class="barra menta">
+      <h1>Ajustes</h1>
+      <p>Lada, lector de pantalla y el motor en Haskell.</p>
+    </header>
+    <div class="cuerpo">
+      <div class="tarjeta">
+        <div class="fila-aj">
+          <span><b>Tu lada</b><small>Un número con otra lada cuenta como foráneo.</small></span>
+          <input id="lada" inputmode="numeric" maxlength="3" autocomplete="off">
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h3>Lector de pantalla</h3>
+        <p>Lee el chat abierto de WhatsApp o SMS y le pasa los mensajes a Haskell. Con el botón de accesibilidad revisas el chat cuando quieras; en automático revisa cada mensaje nuevo mientras el chat está abierto.</p>
+        <label class="sw-fila" for="chk-auto"><span><b>Revisar chats abiertos en automático</b><small>Te avisa arriba de la pantalla si el riesgo es alto</small></span><input type="checkbox" id="chk-auto"><i class="sw"></i></label>
+        <button class="boton" type="button" id="b-lector"><svg><use href="#i-ojo"/></svg>Activar lector de pantalla</button>
+      </div>
+      <div class="tarjeta" id="motor">
+        <h3>Motor en Haskell</h3>
+        <p id="motor-estado">Revisando…</p>
+        <div class="terminal">
+          <div class="term-top"><i></i><i></i><i></i><span>laptop o Termux</span></div>
+<pre><span class="prompt">$</span> cd detector-estafas
+<span class="prompt">$</span> socat TCP-LISTEN:8077,bind=127.0.0.1,\
+    reuseaddr,fork EXEC:./detector-api
+<span class="coment"># en Termux basta con: detector-servidor</span></pre>
+        </div>
+        <div class="fila-botones">
+          <button class="boton" type="button" id="b-reintentar"><svg><use href="#i-rayo"/></svg>Revisar conexión</button>
+          <button class="boton suave" type="button" id="b-termux">Abrir Termux</button>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <div class="fila-aj">
+          <span><b>Funcionar en segundo plano</b><small>Evita que el teléfono cierre la app y Termux.</small></span>
+          <button class="boton suave mini" type="button" id="b-bateria"><svg><use href="#i-bateria"/></svg>Abrir</button>
+        </div>
+      </div>
+      <div class="acerca">
+        <svg viewBox="0 0 120 150" aria-hidden="true"><use href="#lambi"/></svg>
+        <p><b>Detector de estafas</b><br>Proyecto de Programación Lógica y Funcional, TecNM Pinotepa Nacional.<br>Señales, reglas y riesgo: Haskell. Pantallas y permisos: Android.<br>Reporta los números sospechosos al 089.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="cargando" id="cargando" hidden>
+  <svg viewBox="0 0 120 150" aria-hidden="true"><use href="#lambi"/></svg>
+  <b>Haskell está revisando…</b>
+  <span>normalizar · señales · reglas · riesgo</span>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<nav class="tabs" id="tabs">
+  <button type="button" data-ir="inicio"><svg><use href="#i-casa"/></svg><span>Inicio</span></button>
+  <button type="button" data-ir="revisar"><svg><use href="#i-lupa"/></svg><span>Revisar</span></button>
+  <button type="button" data-ir="avisos"><svg><use href="#i-campana"/></svg><span>Avisos</span></button>
+  <button type="button" data-ir="ajustes"><svg><use href="#i-engrane"/></svg><span>Ajustes</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

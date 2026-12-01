@@ -28,6 +28,15 @@ final class Telefono {
         prefs(c).edit().putString(LADA, lada).apply();
     }
 
+    /** ¿El lector de pantalla revisa solo los chats abiertos? */
+    static boolean autoPantalla(Context c) {
+        return prefs(c).getBoolean("auto_pantalla", true);
+    }
+
+    static void guardarAutoPantalla(Context c, boolean activo) {
+        prefs(c).edit().putBoolean("auto_pantalla", activo).apply();
+    }
+
     static boolean puedeLeerContactos(Context c) {
         return c.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED;
     }

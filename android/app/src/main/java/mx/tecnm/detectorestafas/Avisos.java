@@ -33,13 +33,15 @@ final class Avisos {
         nm.createNotificationChannel(motor);
     }
 
+    /** Abre la app en la pantalla de revisar. Con texto, Haskell lo analiza de una vez. */
     static Intent abrirAnalisis(Context c, String texto, boolean desconocido, boolean foranea, boolean voz) {
-        Intent i = new Intent(c, AnalizarActivity.class);
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        if (texto != null) i.putExtra(AnalizarActivity.EXTRA_TEXTO, texto);
-        i.putExtra(AnalizarActivity.EXTRA_DESCONOCIDO, desconocido);
-        i.putExtra(AnalizarActivity.EXTRA_FORANEA, foranea);
-        i.putExtra(AnalizarActivity.EXTRA_VOZ, voz);
+        Intent i = new Intent(c, MainActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        if (texto != null) i.putExtra(MainActivity.EXTRA_TEXTO, texto);
+        i.putExtra(MainActivity.EXTRA_DESCONOCIDO, desconocido);
+        i.putExtra(MainActivity.EXTRA_FORANEA, foranea);
+        i.putExtra(MainActivity.EXTRA_VOZ, voz);
+        i.putExtra(MainActivity.EXTRA_ANALIZAR, texto != null && !voz);
         return i;
     }
 

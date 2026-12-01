@@ -75,6 +75,11 @@ final class Historial {
         return lista;
     }
 
+    /** El historial como arreglo JSON, para la pantalla. */
+    static String crudo(Context c) {
+        return leerArreglo(c).toString();
+    }
+
     static void borrar(Context c) {
         Telefono.prefs(c).edit().remove(CLAVE).apply();
     }

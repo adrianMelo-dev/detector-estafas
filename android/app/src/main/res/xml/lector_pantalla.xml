@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lee la ventana de WhatsApp o SMS que está abierta. Con el botón de accesibilidad
+     revisa el chat cuando quieras; en modo automático revisa cada mensaje nuevo. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowContentChanged|typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRequestAccessibilityButton|flagReportViewIds"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/lector_descripcion"
+    android:notificationTimeout="300" />

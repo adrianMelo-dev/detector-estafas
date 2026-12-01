@@ -10,8 +10,18 @@ android {
         applicationId = "mx.tecnm.detectorestafas"
         minSdk = 29          // Android 10: rol para revisar llamadas
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
+    }
+
+    // Llave de depuración fija: así cada APK nuevo se instala encima del anterior.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {

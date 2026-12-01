@@ -91,11 +91,26 @@ Qué hace la app:
     Haskell revisa el texto completo.
   - WhatsApp y SMS: cada mensaje que llega se manda a Haskell. Si Haskell
     responde riesgo ALTO o MUY ALTO, te llega una alerta.
+  - Lector de pantalla: cuando tienes el chat abierto, WhatsApp no manda
+    notificación. El lector (Ajustes > Accesibilidad > Detector de estafas)
+    lee los mensajes que se ven y se los pasa a Haskell. Con el botón de
+    accesibilidad revisa el chat cuando tú quieras; en modo automático revisa
+    cada mensaje nuevo y, si Haskell da riesgo ALTO o MUY ALTO, sale una
+    franja arriba de la pantalla. Si Android lo deja gris, entra a Info de la
+    app, menú ⋮, "Permitir ajustes restringidos", y vuelve a intentarlo.
+  - Compartir y seleccionar texto: desde una app que comparta texto elige
+    Detector de estafas, o selecciona texto en cualquier app y elige "Revisar
+    estafa". Haskell lo revisa de una vez. En WhatsApp también puedes copiar
+    el mensaje y tocar Pegar en la app.
   - "Revisar un mensaje": pegas un texto y ves los cuatro pasos y el mismo
     reporte que imprime el programa de consola.
+  - Las pantallas son HTML, CSS y JavaScript (android/app/src/main/assets/ui)
+    dentro de un WebView. Solo dibujan el JSON que responde Haskell.
 
 Qué NO puede hacer: escuchar el audio de la llamada. Android no deja que
-ninguna app normal lo haga.
+ninguna app normal lo haga. Tampoco hay una forma oficial de conectarse a los
+chats personales de WhatsApp: la API de WhatsApp es solo para empresas. Por eso
+la app usa las notificaciones y el lector de pantalla.
 
 
 COMPILAR EL APK EN GITHUB (SIN ANDROID STUDIO)
