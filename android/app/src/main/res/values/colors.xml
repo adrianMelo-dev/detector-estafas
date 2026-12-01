@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="violeta">#5B4BB7</color>
+    <color name="violeta_claro">#8F7FD1</color>
+    <color name="amarillo">#FFCF33</color>
+    <color name="amarillo_oscuro">#B98600</color>
+    <color name="rojo">#D62839</color>
+    <color name="naranja">#E26F00</color>
+    <color name="verde">#14897C</color>
+    <color name="fondo">#FFFFFF</color>
+    <color name="tarjeta">#F4F2FB</color>
+    <color name="borde">#DCD7EE</color>
+    <color name="texto">#1D1830</color>
+    <color name="texto2">#5D5873</color>
+</resources>

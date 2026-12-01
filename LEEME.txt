@@ -1,0 +1,161 @@
+DETECTOR DE ESTAFAS EN EL TELÉFONO, CON HASKELL COMO MOTOR
+=========================================================
+
+Cómo está armado
+----------------
+Toda la decisión la toma el programa en Haskell. La app de Android no decide
+nada: solo junta los datos que Haskell no puede leer por sí mismo (el número
+que te llama, el texto de un WhatsApp o SMS y si el número está en tus
+contactos) y se los pasa.
+
+  Llamada o mensaje
+        |
+        v
+  App de Android (Java)  ---- número, texto, ¿guardado? ---->  Servidor.hs en Termux
+  muestra el aviso       <--- señales, reglas, riesgo, -------  (tu código en Haskell:
+                              consejos y reporte                 Analizador, Reglas, Lada)
+
+Las dos partes corren en el mismo celular y se hablan por 127.0.0.1:8077.
+Nada sale a internet.
+
+Carpetas:
+  detector-estafas/   El proyecto en Haskell (consola, pruebas y servidor).
+  termux/             instalar.sh: instala GHC en el celular y compila todo.
+  android/            La app de Android (se abre con Android Studio).
+
+
+PARTE 1. EL MOTOR EN HASKELL (TERMUX)
+-------------------------------------
+Termux es una terminal de Linux para Android. Con Ubuntu y GHC ocupa cerca de
+1.5 GB y la instalación tarda de 15 a 30 minutos con buen internet.
+
+Paso 1. Instala Termux desde F-Droid (f-droid.org) o desde la página de
+        releases de github.com/termux/termux-app.
+Paso 2. Pasa detector-estafas-movil.zip a la carpeta Descargas del celular.
+Paso 3. Abre Termux y escribe estos comandos, uno por uno:
+
+  termux-setup-storage
+  pkg install -y unzip
+  cd ~
+  unzip -o ~/storage/downloads/detector-estafas-movil.zip
+  bash ~/detector-estafas-movil/termux/instalar.sh
+
+  (termux-setup-storage pide permiso para ver tus archivos: acéptalo.)
+  Al final corren las pruebas; debe decir "20 de 20 pruebas pasaron."
+
+Paso 4. Prende el motor:
+
+  detector-servidor
+
+  Deja Termux abierto. Para comprobar que responde, abre Chrome en el
+  celular y entra a  http://127.0.0.1:8077/estado
+  Debe salir {"ok":true,"motor":"Haskell",...}
+
+  También puedes probar un mensaje desde Chrome:
+  http://127.0.0.1:8077/analizar?texto=hola tia adivina quien soy me urge que me prestes 2 mil
+
+El programa de consola de siempre sigue disponible con el comando:  detector
+
+
+PARTE 2. LA APP DE ANDROID
+--------------------------
+Si tu computadora es básica (4 GB de RAM o menos), no uses Android Studio:
+compila el APK en GitHub (más abajo, "Compilar el APK en GitHub") y pásalo
+al celular. Los pasos con Android Studio son para una computadora con 8 GB o más.
+
+Paso 1. Instala Android Studio en tu laptop (developer.android.com/studio).
+Paso 2. En Android Studio: File > Open y elige la carpeta "android" de este zip.
+        La primera vez descarga Gradle y el SDK de Android; necesita internet
+        y tarda varios minutos.
+Paso 3. En tu celular activa las opciones de desarrollador (Ajustes > Acerca
+        del teléfono > toca 7 veces "Número de compilación") y luego activa
+        "Depuración USB". Conecta el celular con el cable.
+Paso 4. En Android Studio elige tu teléfono arriba y presiona el botón verde
+        de Run. La app se instala y se abre.
+        Otra forma: Build > Build APK(s), pasas app-debug.apk al celular y lo
+        instalas (te pedirá permitir apps de origen desconocido).
+Paso 5. En la app:
+        - "Motor en Haskell" debe decir Conectado (si no, prende
+          detector-servidor en Termux).
+        - Toca "Activar" en Llamadas, WhatsApp y SMS, Contactos y
+          Notificaciones. En Llamadas, Android pregunta si quieres usarla como
+          app de "identificador de llamadas y spam": di que sí.
+        - Revisa que tu lada sea la correcta (viene en 954).
+Paso 6. Toca "Probar un aviso": la app manda a Haskell el mensaje del falso
+        sobrino y te llega la alerta con lo que Haskell respondió.
+
+Qué hace la app:
+  - Llamadas: cuando entra una llamada, manda a Haskell el número y si está en
+    tus contactos. Haskell decide si es desconocido y si la lada es foránea, y
+    la app te avisa. Al colgar, tocas el aviso, cuentas lo que te dijeron y
+    Haskell revisa el texto completo.
+  - WhatsApp y SMS: cada mensaje que llega se manda a Haskell. Si Haskell
+    responde riesgo ALTO o MUY ALTO, te llega una alerta.
+  - "Revisar un mensaje": pegas un texto y ves los cuatro pasos y el mismo
+    reporte que imprime el programa de consola.
+
+Qué NO puede hacer: escuchar el audio de la llamada. Android no deja que
+ninguna app normal lo haga.
+
+
+COMPILAR EL APK EN GITHUB (SIN ANDROID STUDIO)
+---------------------------------------------
+El proyecto trae .github/workflows/apk.yml: GitHub compila la app en sus
+servidores y te deja el APK para descargar. Tu computadora no hace el trabajo.
+
+Paso 1. En la terminal, dentro de la carpeta detector-estafas-movil:
+
+  sudo apt install git gh
+  gh auth login
+  git init
+  git add .
+  git commit -m "Detector de estafas"
+  gh repo create detector-estafas --private --source=. --push
+
+  (gh auth login abre el navegador para entrar a tu cuenta de GitHub.
+   Si git pide tu nombre y correo, usa git config --global user.name "Tu nombre"
+   y git config --global user.email "tu@correo.com".)
+
+Paso 2. Entra a tu repositorio en github.com, pestaña Actions. Espera a que
+        "Compilar APK" salga con palomita verde (unos 5 minutos).
+Paso 3. Abre esa ejecución y descarga "detector-estafas-apk" (viene en zip).
+        Sácale app-debug.apk, pásalo al celular e instálalo.
+        Si cambias el código, haz git add, git commit y git push, y se
+        vuelve a compilar solo.
+
+Para el puente con la laptop (adb reverse) solo necesitas adb:
+  sudo apt install adb
+  adb devices
+  adb reverse tcp:8077 tcp:8077
+
+
+USO DE TODOS LOS DÍAS
+---------------------
+Abre Termux y escribe detector-servidor. Termux deja una notificación fija
+mientras está prendido; no la cierres. Si cierras Termux, la app te avisa que
+el motor está apagado.
+
+
+PARA LA PRESENTACIÓN
+--------------------
+1. En la laptop o en Termux: runghc Pruebas.hs  (20 de 20).
+2. Enseña una regla en Reglas.hs y la función clasificar.
+3. En el celular: detector-servidor y abre http://127.0.0.1:8077/estado en
+   Chrome para mostrar que responde Haskell.
+4. En la app: "Probar un aviso" y luego "Revisar un mensaje" con el ejemplo
+   del premio falso. El reporte que aparece abajo es el mismo de la consola.
+
+
+SI ALGO FALLA
+-------------
+  - "Ajuste restringido" al dar acceso a notificaciones: pasa si instalaste el
+    APK desde el administrador de archivos. Ve a Ajustes > Apps > Detector de
+    estafas > menú de tres puntos > "Permitir ajustes restringidos". Si la
+    instalas con el botón Run de Android Studio no pasa.
+  - El motor se apaga solo: en Ajustes > Batería deja Termux y Detector de
+    estafas sin optimizar. En Honor revisa también Ajustes > Batería > Inicio
+    de apps y deja las dos en administración manual con todo activado.
+  - instalar.sh falla a la mitad: vuelve a correrlo; retoma donde se quedó.
+  - Error al compilar en Termux o en Android Studio: manda captura del error.
+  - Android Studio pide actualizar el plugin de Android (AGP) o el JDK de
+    Gradle: acepta lo que sugiere el asistente.
