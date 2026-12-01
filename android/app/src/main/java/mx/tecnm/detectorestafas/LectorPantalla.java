@@ -197,7 +197,7 @@ public class LectorPantalla extends AccessibilityService {
             default: color = 0xFF19C2A0; break;
         }
         String tipo = r.modalidad();
-        String detalle = (tipo != null ? tipo : r.rango() == 0 ? "Haskell no encontró señales de estafa." : "Tiene señales de alerta, pero ninguna regla se cumple.")
+        String detalle = (tipo != null ? tipo + "." : r.rango() == 0 ? "Haskell no encontró señales de estafa." : "Tiene señales de alerta, pero ninguna regla se cumple.")
                 + " " + r.puntaje + (r.puntaje == 1 ? " punto." : " puntos.");
         Intent ver = Avisos.abrirAnalisis(this, texto, r.desconocido, r.foranea, false);
         mostrarFranja(color, "Riesgo " + r.nivelTexto, detalle, ver);
