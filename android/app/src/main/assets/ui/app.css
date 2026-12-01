@@ -151,7 +151,7 @@ textarea::placeholder { color: #9A93B3; }
 .hero-res.k-MuyAlto { --nivel: var(--rojo); color: #fff; }
 .volver { display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, .85); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 999px; padding: 0 14px 0 8px; min-height: 40px; font-weight: 800; font-size: 14.5px; float: left; }
 .volver svg { width: 18px; height: 18px; }
-.gauge-card { clear: both; position: relative; background: var(--papel); border: var(--borde); border-radius: 22px; box-shadow: var(--sombra); padding: 12px 10px 4px; margin: 54px auto 14px; max-width: 360px; }
+.gauge-card { clear: both; position: relative; color: var(--tinta); background: var(--papel); border: var(--borde); border-radius: 22px; box-shadow: var(--sombra); padding: 12px 10px 4px; margin: 54px auto 14px; max-width: 360px; }
 #gauge { width: 100%; height: auto; display: block; overflow: visible; }
 #gauge .z { fill: none; stroke-width: 26; stroke-linecap: butt; }
 #gauge .z0 { stroke: var(--menta); } #gauge .z1 { stroke: var(--amarillo); } #gauge .z2 { stroke: var(--naranja); } #gauge .z3 { stroke: var(--rojo); }
